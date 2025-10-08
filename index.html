@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>threejsworkshop</title>
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+
+<body>
+  <div id="canvas3D"></div>
+
+
+  <div class="page">
+    <div class="section">
+      <div class="title">
+        North American Aviation P-51 Mustang
+      </div>
+      <div class="content">
+        Designed for speed and range, the North American Aviation P-51 Mustang married a laminar-flow wing with the
+        Packard-built Rolls-Royce Merlin engine. It escorted Allied bombers deep into Europe, dominated high-altitude
+        combat, and excelled in ground attack. Drop tanks extended reach. Celebrated units, including the Tuskegee
+        Airmen, proved its remarkable versatility.
+      </div>
+    </div>
+    <div class="section">
+      <div class="title">
+        Supermarine Spitfire
+      </div>
+      <div class="content">
+        Britain’s iconic World War II fighter, the Supermarine Spitfire combined elliptical wings, aerodynamics, and
+        Rolls-Royce Merlin—and later Griffon—engines. It excelled as an agile interceptor during the Battle of Britain,
+        yet evolved through many marks for ground attack and reconnaissance. Pilots praised visibility, handling, and
+        climb. Naval Seafire variants extended service.
+      </div>
+    </div>
+    <div class="section">
+      <div class="title">
+        Curtiss-Wright P-40 Warhawk
+      </div>
+      <div class="content">
+        Developed by Curtiss-Wright, the P-40 Warhawk was a rugged, single-engine fighter powered by the Allison V-1710.
+        Though outclassed at high altitude, it excelled at low-level combat and ground attack. Famous with the Flying
+        Tigers in China-Burma-India, it served widely as Tomahawk and Kittyhawk variants, proving durable, reliable, and
+        highly effective.
+      </div>
+    </div>
+  </div>
+
+
+  <script type="module" src="/src/main.js"></script>
+  <script type="module">
+    const rootEl = document.querySelector('.page');
+    const sections = document.querySelectorAll('.section');
+
+    // Many thresholds ≈ smooth progress (0..1 in 1% steps)
+    const thresholds = Array.from({ length: 101 }, (_, i) => i / 100);
+
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        // how much of the section is visible inside .page (0..1)
+        const r = Math.max(0, Math.min(1, e.intersectionRatio));
+
+        // ease the visibility (smoothstep)
+        const t = r * r * (3 - 2 * r);
+
+        e.target.style.setProperty('--reveal', t.toFixed(3));
+      }
+    }, {
+      root: rootEl,          // important: we’re scrolling .page, not the window
+      threshold: thresholds,
+    });
+
+    sections.forEach(s => io.observe(s));
+  </script>
+
+
+</body>
+
+</html>

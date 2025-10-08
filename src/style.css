@@ -1,0 +1,49 @@
+body{
+  margin: 0px;
+  padding: 0px;
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+}
+
+#canvas3D{
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -100;
+}
+
+
+.page{
+  overflow-y: auto;
+  max-height: 100vh;
+
+  /* snap settings */
+  scroll-snap-type: y mandatory; 
+}
+
+.section{
+  min-height: 100vh;
+  scroll-snap-align: start;        /* snap each section to top */
+  scroll-snap-stop: always;        /* don’t skip on fast flicks */
+
+  padding-left: 10vh;
+  padding-top: 50vh;
+  padding-right: 60vw;
+  box-sizing: border-box;
+  color: rgb(215, 215, 215);
+  font-family: sans-serif;
+
+   --reveal: 0;
+  opacity: var(--reveal);
+  transform: translateY(calc((1 - var(--reveal)) * 2vh));
+  transition: opacity 120ms linear, transform 200ms ease; /* smooths steps */
+  will-change: opacity, transform;
+}
+
+.title{
+  font-size: 3vh;
+  margin-bottom: 2vh;
+}
